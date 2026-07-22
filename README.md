@@ -1,61 +1,379 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Sistem Manajemen Depot
 
-## About Laravel
+Aplikasi web berbasis Laravel untuk mengelola operasional depot secara menyeluruh, mencakup manajemen data master, transaksi pengadaan barang dari vendor, penerimaan barang, penjualan kepada pelanggan, hingga pencatatan kartu stok sebagai bahan laporan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Proyek ini dibangun untuk memenuhi tugas mata kuliah Pemrograman Basis Data, sekaligus sebagai portofolio pribadi yang mendemonstrasikan penerapan relasi database, transaksi, view, function, dan stored procedure di MySQL melalui framework Laravel.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+</div>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Daftar Isi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. [Tentang Proyek](#tentang-proyek)
+2. [Fitur Utama](#fitur-utama)
+3. [Tech Stack](#tech-stack)
+4. [Struktur Database](#struktur-database)
+5. [Alur Bisnis](#alur-bisnis)
+6. [Instalasi](#instalasi)
+7. [Penggunaan](#penggunaan)
+8. [Struktur Folder](#struktur-folder)
+9. [Screenshots](#screenshots)
+10. [Catatan Pengembangan](#catatan-pengembangan)
+11. [Lisensi](#lisensi)
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Tentang Proyek
 
-## Laravel Sponsors
+Sistem Manajemen Depot adalah aplikasi berbasis web yang membantu pemilik depot dalam mengelola:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Data master** seperti pengguna, peran, satuan, vendor, barang, dan margin penjualan.
+- **Transaksi pengadaan** (Purchase Order) yang ditujukan ke vendor.
+- **Penerimaan barang** dari vendor secara bertahap (parsial atau penuh).
+- **Penjualan** kepada pelanggan dengan perhitungan PPN otomatis.
+- **Kartu stok** yang mencatat keluar masuknya barang dari setiap transaksi.
 
-### Premium Partners
+Aplikasi ini menggunakan arsitektur MVC dari Laravel dan memanfaatkan fitur MySQL seperti **view**, **function**, dan **trigger** untuk menjaga konsistensi data, terutama pada saat perhitungan harga jual dan stok barang secara real time.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## Fitur Utama
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Manajemen Master
+- **Role** : mengelola peran pengguna (contoh: Super Admin, Admin).
+- **User** : mengelola akun pengguna yang dapat mengakses sistem.
+- **Vendor** : mengelola data pemasok barang, termasuk jenis badan hukum (PT, CV, UD).
+- **Satuan** : mengelola satuan barang (pcs, kg, liter, dan sebagainya).
+- **Barang** : mengelola produk yang dijual, termasuk status aktif atau nonaktif.
+- **Margin Penjualan** : mengelola persentase keuntungan yang berlaku aktif saat transaksi penjualan.
 
-## Code of Conduct
+### Transaksi
+- **Pengadaan (PO)** : membuat purchase order ke vendor. Mendukung status draft dan submit. Disertai perhitungan PPN 10 persen.
+- **Penerimaan** : mencatat barang yang datang dari vendor. Mendukung penerimaan parsial (beberapa kali datang untuk satu PO) dan otomatis mengubah status PO menjadi Processing atau Complete.
+- **Penjualan** : transaksi penjualan ke pelanggan. Harga jual dihitung otomatis menggunakan function `fn_harga_jual` dengan mempertimbangkan margin aktif dan PPN 10 persen. Validasi stok dilakukan saat transaksi untuk mencegah penjualan melebihi stok.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Laporan
+- **Kartu Stok** : melihat histori keluar masuk barang per produk. Tersedia filter pencarian berdasarkan nama barang.
 
-## Security Vulnerabilities
+### Fitur Tambahan
+- Autentikasi session berbasis Laravel.
+- Toggle status barang langsung dari tabel (switch aktif atau nonaktif).
+- Format rupiah dan tanggal lokal Indonesia.
+- Konfirmasi dialog sebelum aksi destruktif (hapus, batal).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## Tech Stack
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Komponen | Teknologi |
+|----------|-----------|
+| Bahasa pemrograman | PHP 8.5 |
+| Framework | Laravel 12 |
+| Database | MySQL |
+| Database features | View, Function, Stored Procedure, Trigger |
+| Frontend | Blade Template, Bootstrap 5, Font Awesome |
+| Data tables | Yajra DataTables (server side processing) |
+| Version control | Git |
+
+---
+
+## Struktur Database
+
+Aplikasi ini mengandalkan struktur database yang sudah disiapkan di MySQL. Berikut tabel dan objek database yang digunakan.
+
+### Tabel Utama
+
+| Tabel | Deskripsi |
+|-------|-----------|
+| `role` | Menyimpan peran pengguna |
+| `user` | Menyimpan akun pengguna sistem |
+| `vendor` | Menyimpan data pemasok |
+| `satuan` | Menyimpan satuan barang |
+| `barang` | Menyimpan data produk |
+| `margin_penjualan` | Menyimpan konfigurasi margin keuntungan |
+| `pengadaan` | Menyimpan transaksi purchase order |
+| `detail_pengadaan` | Menyimpan detail barang per PO |
+| `penerimaan` | Menyimpan transaksi penerimaan barang |
+| `detail_penerimaan` | Menyimpan detail barang per penerimaan |
+| `penjualan` | Menyimpan transaksi penjualan |
+| `detail_penjualan` | Menyimpan detail barang per penjualan |
+| `kartu_stok` | Menyimpan histori keluar masuk barang |
+
+### View
+
+View digunakan untuk menyederhanakan query yang sering dipakai, terutama untuk laporan dan tampilan tabel di halaman admin.
+
+| View | Deskripsi |
+|------|-----------|
+| `barang_vu` | Menampilkan data barang lengkap dengan satuan dan stok terkini |
+| `vendor_vu` | Menampilkan data vendor dengan format badan hukum |
+| `satuan_vu` | Menampilkan data satuan dengan filter aktif |
+| `pengadaan_vu` | Menampilkan ringkasan PO |
+| `penerimaan_vu` | Menampilkan ringkasan penerimaan |
+| `penjualan_vu` | Menampilkan ringkasan penjualan |
+| `kartu_stok_vu` | Menampilkan histori kartu stok dengan format tanggal |
+| `pengadaan_barang_vu` | Menampilkan detail barang per PO |
+| `pengadaan_penerimaan_barang_vu` | Menampilkan detail barang per penerimaan |
+
+### Function
+
+Function digunakan untuk perhitungan yang dilakukan secara konsisten di sisi database.
+
+| Function | Deskripsi |
+|----------|-----------|
+| `fn_harga_jual(idbarang)` | Menghitung harga jual akhir berdasarkan harga pokok dan margin aktif |
+| `fn_stok_barang(idbarang)` | Mengambil stok terkini suatu barang dari tabel kartu_stok |
+
+> Catatan: definisi view dan function berada di database MySQL (tidak termasuk dalam repository ini). Repository ini berisi kode aplikasi Laravel yang mengonsumsi objek database tersebut.
+
+---
+
+## Alur Bisnis
+
+Secara ringkas, alur operasional depot adalah sebagai berikut.
+
+```
+1. Admin mengelola data master
+   (user, vendor, satuan, barang, margin)
+
+2. Admin membuat Pengadaan (PO) ke vendor
+   Status: Draft
+        |
+        v
+   Admin submit PO
+   Status: Submitted
+        |
+        v
+3. Barang datang sebagian atau seluruhnya
+   Admin catat di Penerimaan
+   Status PO otomatis: Processing (sebagian)
+                       atau Complete (seluruhnya)
+        |
+        v
+4. Setiap penerimaan akan menambah stok
+   dan tercatat di Kartu Stok
+
+5. Pelanggan membeli barang
+   Admin catat di Penjualan
+   - Harga dihitung otomatis (harga + margin)
+   - PPN 10 persen ditambahkan
+   - Stok berkurang dan tercatat di Kartu Stok
+```
+
+### Status Pengadaan
+
+| Kode | Arti |
+|------|------|
+| D | Draft, belum dikirim ke vendor |
+| S | Submitted, sudah dikirim ke vendor |
+| P | Processing, barang datang sebagian |
+| C | Complete, barang sudah diterima seluruhnya |
+
+### Status Penerimaan
+
+| Kode | Arti |
+|------|------|
+| C | Closed atau selesai diproses |
+
+---
+
+## Instalasi
+
+### Prasyarat
+
+- PHP 8.2 atau lebih baru
+- Composer
+- MySQL atau MariaDB
+- Git
+
+### Langkah-langkah
+
+1. Clone repository
+
+```bash
+git clone https://github.com/viesloxy/sistem-manajemen-depot-pbd.git
+cd sistem-manajemen-depot-pbd
+```
+
+2. Install dependency
+
+```bash
+composer install
+```
+
+3. Salin file environment
+
+```bash
+cp .env.example .env
+```
+
+4. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+5. Konfigurasi database di file `.env`
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=depot_pbd
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+6. Import struktur dan data database MySQL yang sudah disiapkan (view, function, tabel, dan data awal).
+
+7. Jalankan migration tambahan Laravel jika ada
+
+```bash
+php artisan migrate
+```
+
+8. Jalankan server lokal
+
+```bash
+php artisan serve
+```
+
+9. Buka browser dan akses `http://127.0.0.1:8000`
+
+---
+
+## Penggunaan
+
+### Akun Default
+
+Setelah database diimport, gunakan akun bawaan berikut untuk masuk.
+
+| Username | Password | Role |
+|----------|----------|------|
+| superadmin1 | super123 | Super Admin |
+
+### Langkah Penggunaan Umum
+
+1. Masuk ke sistem melalui halaman login.
+2. Atur data master terlebih dahulu (vendor, satuan, barang, margin).
+3. Buat purchase order ke vendor di menu Pengadaan.
+4. Submit PO, lalu catat penerimaan ketika barang datang.
+5. Lakukan transaksi penjualan kepada pelanggan.
+6. Pantau keluar masuk barang di menu Kartu Stok.
+
+---
+
+## Struktur Folder
+
+Berikut struktur folder utama yang relevan untuk dipahami.
+
+```
+sistem-manajemen-depot-pbd/
+├── app/
+│   ├── Http/Controllers/   # Controller untuk setiap modul
+│   └── Models/             # Model Eloquent + ViewModel (Vu)
+├── database/
+│   └── migrations/         # Migration Laravel
+├── docs/                   # Dokumentasi proyek (lihat folder ini)
+├── resources/
+│   └── views/              # Blade template (auth, master, transaksi)
+├── routes/
+│   └── web.php             # Definisi seluruh route
+└── ...
+```
+
+### Daftar Controller
+
+| Controller | Modul |
+|------------|-------|
+| `AuthController` | Autentikasi login dan logout |
+| `DashboardController` | Halaman utama setelah login |
+| `RoleController` | CRUD Role |
+| `UserController` | CRUD User |
+| `VendorController` | CRUD Vendor |
+| `SatuanController` | CRUD Satuan |
+| `BarangController` | CRUD Barang + toggle status |
+| `MarginPenjualanController` | CRUD Margin Penjualan |
+| `PengadaanController` | Transaksi PO |
+| `PenerimaanController` | Transaksi Penerimaan |
+| `PenjualanController` | Transaksi Penjualan |
+| `KartuStokController` | Laporan Kartu Stok |
+
+---
+
+## Screenshots
+
+Semua screenshot tersimpan di folder [`docs/screenshots/`](docs/screenshots/).
+
+### Halaman Login
+
+![Login](docs/screenshots/auth/login.png)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Manajemen Master
+
+| Halaman | Screenshot |
+|---------|------------|
+| User | ![User](docs/screenshots/master/user.png) |
+| Role | ![Role](docs/screenshots/master/role.png) |
+| Vendor | ![Vendor](docs/screenshots/master/vendor.png) |
+| Satuan | ![Satuan](docs/screenshots/master/satuan.png) |
+| Barang | ![Barang](docs/screenshots/master/barang.png) |
+| Margin Penjualan | ![Margin](docs/screenshots/master/margin.png) |
+
+### Transaksi
+
+| Halaman | Screenshot |
+|---------|------------|
+| List Pengadaan | ![Pengadaan](docs/screenshots/transaksi/pengadaan-list.png) |
+| Form Pengadaan | ![Pengadaan Create](docs/screenshots/transaksi/pengadaan-create.png) |
+| Detail Pengadaan | ![Pengadaan Detail](docs/screenshots/transaksi/pengadaan-detail.png) |
+| List Penerimaan | ![Penerimaan](docs/screenshots/transaksi/penerimaan-list.png) |
+| Form Penerimaan | ![Penerimaan Create](docs/screenshots/transaksi/penerimaan-create.png) |
+| List Penjualan | ![Penjualan](docs/screenshots/transaksi/penjualan-list.png) |
+| Form Penjualan | ![Penjualan Create](docs/screenshots/transaksi/penjualan-create.png) |
+| Detail Penjualan | ![Penjualan Detail](docs/screenshots/transaksi/penjualan-detail.png) |
+
+### Laporan
+
+| Halaman | Screenshot |
+|---------|------------|
+| Kartu Stok | ![Kartu Stok](docs/screenshots/laporan/kartu-stok.png) |
+
+---
+
+## Catatan Pengembangan
+
+Proyek ini dibuat dengan fokus pada penerapan konsep basis data yang taught di mata kuliah Pemrograman Basis Data. Beberapa hal yang menjadi catatan:
+
+- View dan function MySQL digunakan untuk sentralisasi logika perhitungan (harga jual dan stok) di sisi database, sehingga tidak terjadi duplikasi logika di aplikasi.
+- Transaksi pada controller dibungkus dengan `DB::beginTransaction()` untuk menjaga konsistensi data, terutama pada modul penjualan dan penerimaan.
+- Autentikasi menggunakan session bawaan Laravel. Password pada database disimpan plain untuk keperluan pembelajaran (tidak untuk produksi).
+- UI dibangun dengan Bootstrap 5 dan DataTables untuk menampilkan data dengan pencarian, sorting, dan pagination server side.
+
+### Yang Bisa Dikembangkan
+
+- Penambahan validasi frontend menggunakan JavaScript.
+- Hashing password menggunakan `bcrypt` atau `Hash::make()`.
+- Pembuatan laporan PDF untuk setiap transaksi.
+- Penambahan dashboard chart untuk visualisasi penjualan.
+
+---
+
+## Lisensi
+
+Proyek ini dibuat untuk keperluan tugas kuliah dan portofolio pribadi.
+
+---
+
+<div align="center">
+
+Dibangun dengan Laravel dan MySQL.
+
+</div>
