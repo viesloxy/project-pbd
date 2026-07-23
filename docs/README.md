@@ -47,25 +47,25 @@ docs/
 ├── CARA-AMBIL-SCREENSHOT.md
 └── screenshots/
     ├── auth/
-    │   └── login.png
+    │   └── login.jpeg
     ├── master/
-    │   ├── user.png
-    │   ├── role.png
-    │   ├── vendor.png
-    │   ├── satuan.png
-    │   ├── barang.png
-    │   └── margin.png
+    │   ├── user.jpeg
+    │   ├── role.jpeg
+    │   ├── vendor.jpeg
+    │   ├── satuan.jpeg
+    │   ├── barang.jpeg
+    │   └── margin.jpeg
     ├── transaksi/
-    │   ├── pengadaan-list.png
-    │   ├── pengadaan-create.png
-    │   ├── pengadaan-detail.png
-    │   ├── penerimaan-list.png
-    │   ├── penerimaan-create.png
-    │   ├── penjualan-list.png
-    │   ├── penjualan-create.png
-    │   └── penjualan-detail.png
+    │   ├── pengadaan-list.jpeg
+    │   ├── pengadaan-create.jpeg
+    │   ├── pengadaan-detail.jpeg
+    │   ├── penerimaan-list.jpeg
+    │   ├── penerimaan-create.jpeg
+    │   ├── penjualan-list.jpeg
+    │   ├── penjualan-create.jpeg
+    │   └── penjualan-detail.jpeg
     ├── laporan/
-    │   └── kartu-stok.png
-    ├── dashboard.png
+    │   └── kartu-stok.jpeg
+    ├── dashboard.jpeg
     └── README.md
 ```

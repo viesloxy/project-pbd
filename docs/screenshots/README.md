@@ -15,23 +15,23 @@ Taruh screenshot pada path yang sesuai dengan ukuran disarankan **1280x800 pixel
 
 | Path File | Halaman |
 |-----------|---------|
-| `auth/login.png` | Halaman login |
-| `dashboard.png` | Dashboard utama |
-| `master/user.png` | Halaman manajemen User |
-| `master/role.png` | Halaman manajemen Role |
-| `master/vendor.png` | Halaman manajemen Vendor |
-| `master/satuan.png` | Halaman manajemen Satuan |
-| `master/barang.png` | Halaman manajemen Barang |
-| `master/margin.png` | Halaman manajemen Margin Penjualan |
-| `transaksi/pengadaan-list.png` | Daftar Pengadaan (PO) |
-| `transaksi/pengadaan-create.png` | Form buat PO baru |
-| `transaksi/pengadaan-detail.png` | Detail PO (klik salah satu PO) |
-| `transaksi/penerimaan-list.png` | Daftar Penerimaan |
-| `transaksi/penerimaan-create.png` | Form Penerimaan barang |
-| `transaksi/penjualan-list.png` | Daftar Penjualan |
-| `transaksi/penjualan-create.png` | Form transaksi Penjualan |
-| `transaksi/penjualan-detail.png` | Detail transaksi Penjualan (struk) |
-| `laporan/kartu-stok.png` | Laporan Kartu Stok |
+| `auth/login.jpeg` | Halaman login |
+| `dashboard.jpeg` | Dashboard utama |
+| `master/user.jpeg` | Halaman manajemen User |
+| `master/role.jpeg` | Halaman manajemen Role |
+| `master/vendor.jpeg` | Halaman manajemen Vendor |
+| `master/satuan.jpeg` | Halaman manajemen Satuan |
+| `master/barang.jpeg` | Halaman manajemen Barang |
+| `master/margin.jpeg` | Halaman manajemen Margin Penjualan |
+| `transaksi/pengadaan-list.jpeg` | Daftar Pengadaan (PO) |
+| `transaksi/pengadaan-create.jpeg` | Form buat PO baru |
+| `transaksi/pengadaan-detail.jpeg` | Detail PO (klik salah satu PO) |
+| `transaksi/penerimaan-list.jpeg` | Daftar Penerimaan |
+| `transaksi/penerimaan-create.jpeg` | Form Penerimaan barang |
+| `transaksi/penjualan-list.jpeg` | Daftar Penjualan |
+| `transaksi/penjualan-create.jpeg` | Form transaksi Penjualan |
+| `transaksi/penjualan-detail.jpeg` | Detail transaksi Penjualan (struk) |
+| `laporan/kartu-stok.jpeg` | Laporan Kartu Stok |
 
 ## Tips Pengambilan
 

@@ -40,43 +40,43 @@ Letakkan screenshot di folder `docs/screenshots/` dengan struktur sesuai tabel d
 
 | Nama File | Halaman | URL |
 |-----------|---------|-----|
-| `login.png` | Halaman Login | `http://127.0.0.1:8000/login` |
+| `login.jpeg` | Halaman Login | `http://127.0.0.1:8000/login` |
 
 ### File di `docs/screenshots/`
 
 | Nama File | Halaman | URL |
 |-----------|---------|-----|
-| `dashboard.png` | Dashboard | `http://127.0.0.1:8000/dashboard` |
+| `dashboard.jpeg` | Dashboard | `http://127.0.0.1:8000/dashboard` |
 
 ### Folder `docs/screenshots/master/`
 
 | Nama File | Halaman | URL |
 |-----------|---------|-----|
-| `user.png` | Manajemen User | `http://127.0.0.1:8000/master/user` |
-| `role.png` | Manajemen Role | `http://127.0.0.1:8000/master/role` |
-| `vendor.png` | Manajemen Vendor | `http://127.0.0.1:8000/master/vendor` |
-| `satuan.png` | Manajemen Satuan | `http://127.0.0.1:8000/master/satuan` |
-| `barang.png` | Manajemen Barang | `http://127.0.0.1:8000/master/barang` |
-| `margin.png` | Margin Penjualan | `http://127.0.0.1:8000/master/margin` |
+| `user.jpeg` | Manajemen User | `http://127.0.0.1:8000/master/user` |
+| `role.jpeg` | Manajemen Role | `http://127.0.0.1:8000/master/role` |
+| `vendor.jpeg` | Manajemen Vendor | `http://127.0.0.1:8000/master/vendor` |
+| `satuan.jpeg` | Manajemen Satuan | `http://127.0.0.1:8000/master/satuan` |
+| `barang.jpeg` | Manajemen Barang | `http://127.0.0.1:8000/master/barang` |
+| `margin.jpeg` | Margin Penjualan | `http://127.0.0.1:8000/master/margin` |
 
 ### Folder `docs/screenshots/transaksi/`
 
 | Nama File | Halaman | URL |
 |-----------|---------|-----|
-| `pengadaan-list.png` | Daftar Pengadaan | `http://127.0.0.1:8000/transaksi/pengadaan` |
-| `pengadaan-create.png` | Form Buat PO | `/transaksi/pengadaan/create` |
-| `pengadaan-detail.png` | Detail PO | Klik salah satu PO dari daftar |
-| `penerimaan-list.png` | Daftar Penerimaan | `http://127.0.0.1:8000/transaksi/penerimaan` |
-| `penerimaan-create.png` | Form Penerimaan | `/transaksi/penerimaan/create` |
-| `penjualan-list.png` | Daftar Penjualan | `http://127.0.0.1:8000/transaksi/penjualan` |
-| `penjualan-create.png` | Form Penjualan | `/transaksi/penjualan/create` |
-| `penjualan-detail.png` | Detail Penjualan | Klik salah satu transaksi dari daftar |
+| `pengadaan-list.jpeg` | Daftar Pengadaan | `http://127.0.0.1:8000/transaksi/pengadaan` |
+| `pengadaan-create.jpeg` | Form Buat PO | `/transaksi/pengadaan/create` |
+| `pengadaan-detail.jpeg` | Detail PO | Klik salah satu PO dari daftar |
+| `penerimaan-list.jpeg` | Daftar Penerimaan | `http://127.0.0.1:8000/transaksi/penerimaan` |
+| `penerimaan-create.jpeg` | Form Penerimaan | `/transaksi/penerimaan/create` |
+| `penjualan-list.jpeg` | Daftar Penjualan | `http://127.0.0.1:8000/transaksi/penjualan` |
+| `penjualan-create.jpeg` | Form Penjualan | `/transaksi/penjualan/create` |
+| `penjualan-detail.jpeg` | Detail Penjualan | Klik salah satu transaksi dari daftar |
 
 ### Folder `docs/screenshots/laporan/`
 
 | Nama File | Halaman | URL |
 |-----------|---------|-----|
-| `kartu-stok.png` | Kartu Stok | `http://127.0.0.1:8000/transaksi/kartu-stok` |
+| `kartu-stok.jpeg` | Kartu Stok | `http://127.0.0.1:8000/transaksi/kartu-stok` |
 
 ## Tips Supaya Hasil Bagus
 

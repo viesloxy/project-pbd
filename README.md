@@ -2,9 +2,14 @@
 
 # Sistem Manajemen Depot
 
-Aplikasi web berbasis Laravel untuk mengelola operasional depot secara menyeluruh, mencakup manajemen data master, transaksi pengadaan barang dari vendor, penerimaan barang, penjualan kepada pelanggan, hingga pencatatan kartu stok sebagai bahan laporan.
+Aplikasi web berbasis Laravel untuk mengelola operasional depot secara menyeluruh, mencakup manajemen data master, transaksi pengadaan barang dari vendor, penerimaan barang, penjualan kepada pelanggan, hingga penecatatan kartu stok sebagai bahan laporan.
 
 Proyek ini dibangun untuk memenuhi tugas mata kuliah Pemrograman Basis Data, sekaligus sebagai portofolio pribadi yang mendemonstrasikan penerapan relasi database, transaksi, view, function, dan stored procedure di MySQL melalui framework Laravel.
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.jpeg" alt="Dashboard" width="49%">
+  <img src="docs/screenshots/auth/login.jpeg" alt="Login" width="49%">
+</p>
 
 </div>
 
@@ -43,6 +48,7 @@ Aplikasi ini menggunakan arsitektur MVC dari Laravel dan memanfaatkan fitur MySQ
 ## Fitur Utama
 
 ### Manajemen Master
+
 - **Role** : mengelola peran pengguna (contoh: Super Admin, Admin).
 - **User** : mengelola akun pengguna yang dapat mengakses sistem.
 - **Vendor** : mengelola data pemasok barang, termasuk jenis badan hukum (PT, CV, UD).
@@ -51,14 +57,17 @@ Aplikasi ini menggunakan arsitektur MVC dari Laravel dan memanfaatkan fitur MySQ
 - **Margin Penjualan** : mengelola persentase keuntungan yang berlaku aktif saat transaksi penjualan.
 
 ### Transaksi
+
 - **Pengadaan (PO)** : membuat purchase order ke vendor. Mendukung status draft dan submit. Disertai perhitungan PPN 10 persen.
 - **Penerimaan** : mencatat barang yang datang dari vendor. Mendukung penerimaan parsial (beberapa kali datang untuk satu PO) dan otomatis mengubah status PO menjadi Processing atau Complete.
 - **Penjualan** : transaksi penjualan ke pelanggan. Harga jual dihitung otomatis menggunakan function `fn_harga_jual` dengan mempertimbangkan margin aktif dan PPN 10 persen. Validasi stok dilakukan saat transaksi untuk mencegah penjualan melebihi stok.
 
 ### Laporan
+
 - **Kartu Stok** : melihat histori keluar masuk barang per produk. Tersedia filter pencarian berdasarkan nama barang.
 
 ### Fitur Tambahan
+
 - Autentikasi session berbasis Laravel.
 - Toggle status barang langsung dari tabel (switch aktif atau nonaktif).
 - Format rupiah dan tanggal lokal Indonesia.
@@ -308,43 +317,41 @@ sistem-manajemen-depot-pbd/
 
 Semua screenshot tersimpan di folder [`docs/screenshots/`](docs/screenshots/).
 
-### Halaman Login
+### Halaman Login dan Dashboard
 
-![Login](docs/screenshots/auth/login.png)
-
-### Dashboard
-
-![Dashboard](docs/screenshots/dashboard.png)
+| Login | Dashboard |
+|-------|-----------|
+| ![Login](docs/screenshots/auth/login.jpeg) | ![Dashboard](docs/screenshots/dashboard.jpeg) |
 
 ### Manajemen Master
 
 | Halaman | Screenshot |
 |---------|------------|
-| User | ![User](docs/screenshots/master/user.png) |
-| Role | ![Role](docs/screenshots/master/role.png) |
-| Vendor | ![Vendor](docs/screenshots/master/vendor.png) |
-| Satuan | ![Satuan](docs/screenshots/master/satuan.png) |
-| Barang | ![Barang](docs/screenshots/master/barang.png) |
-| Margin Penjualan | ![Margin](docs/screenshots/master/margin.png) |
+| User | ![User](docs/screenshots/master/user.jpeg) |
+| Role | ![Role](docs/screenshots/master/role.jpeg) |
+| Vendor | ![Vendor](docs/screenshots/master/vendor.jpeg) |
+| Satuan | ![Satuan](docs/screenshots/master/satuan.jpeg) |
+| Barang | ![Barang](docs/screenshots/master/barang.jpeg) |
+| Margin Penjualan | ![Margin](docs/screenshots/master/margin.jpeg) |
 
 ### Transaksi
 
 | Halaman | Screenshot |
 |---------|------------|
-| List Pengadaan | ![Pengadaan](docs/screenshots/transaksi/pengadaan-list.png) |
-| Form Pengadaan | ![Pengadaan Create](docs/screenshots/transaksi/pengadaan-create.png) |
-| Detail Pengadaan | ![Pengadaan Detail](docs/screenshots/transaksi/pengadaan-detail.png) |
-| List Penerimaan | ![Penerimaan](docs/screenshots/transaksi/penerimaan-list.png) |
-| Form Penerimaan | ![Penerimaan Create](docs/screenshots/transaksi/penerimaan-create.png) |
-| List Penjualan | ![Penjualan](docs/screenshots/transaksi/penjualan-list.png) |
-| Form Penjualan | ![Penjualan Create](docs/screenshots/transaksi/penjualan-create.png) |
-| Detail Penjualan | ![Penjualan Detail](docs/screenshots/transaksi/penjualan-detail.png) |
+| List Pengadaan | ![Pengadaan](docs/screenshots/transaksi/pengadaan-list.jpeg) |
+| Form Pengadaan | ![Pengadaan Create](docs/screenshots/transaksi/pengadaan-create.jpeg) |
+| Detail Pengadaan | ![Pengadaan Detail](docs/screenshots/transaksi/pengadaan-detail.jpeg) |
+| List Penerimaan | ![Penerimaan](docs/screenshots/transaksi/penerimaan-list.jpeg) |
+| Form Penerimaan | ![Penerimaan Create](docs/screenshots/transaksi/penerimaan-create.jpeg) |
+| List Penjualan | ![Penjualan](docs/screenshots/transaksi/penjualan-list.jpeg) |
+| Form Penjualan | ![Penjualan Create](docs/screenshots/transaksi/penjualan-create.jpeg) |
+| Detail Penjualan | ![Penjualan Detail](docs/screenshots/transaksi/penjualan-detail.jpeg) |
 
 ### Laporan
 
 | Halaman | Screenshot |
 |---------|------------|
-| Kartu Stok | ![Kartu Stok](docs/screenshots/laporan/kartu-stok.png) |
+| Kartu Stok | ![Kartu Stok](docs/screenshots/laporan/kartu-stok.jpeg) |
 
 ---
 
